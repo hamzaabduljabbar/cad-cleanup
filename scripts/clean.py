@@ -1,8 +1,8 @@
 """Step 3. Apply the decisions.   py scripts/clean.py job [--delete] [--dwg]
 
 Reads job/groups.csv (what / action / why filled in) and writes job/clean.dxf: kept objects on plain BASE-... layers, objects nobody is sure
-about on the magenta BASE-CHECK layer, removed objects on REMOVED-... layers that are switched off and don't plot, so a wrong removal is undone by
-turning its layer on. With --delete they are left out of the file instead. Also before/after pictures, removed.png and report.csv. Every object is counted.
+about on the magenta BASE-CHECK layer, removed objects on REMOVED-... layers that are frozen and don't plot, so a wrong removal is undone by
+thawing its layer. (Off isn't enough: parts of a block or dimension that sit on other layers would still show.) With --delete they are left out of the file instead. Also before/after pictures, removed.png and report.csv. Every object is counted.
 --dwg also writes clean.dwg.
 """
 import csv
@@ -58,7 +58,7 @@ def main():
             name = f"REMOVED-{what or 'OTHER'}"
             if name not in doc.layers:
                 lay = doc.layers.add(name, color=9)
-                lay.off()
+                lay.freeze()
                 lay.dxf.plot = 0
         else:
             name = "BASE-CHECK" if r["action"] == "ask" else f"BASE-{what}"
@@ -81,7 +81,7 @@ def main():
     doc.saveas(f"{job}/clean.dxf")
     back = ezdxf.readfile(f"{job}/clean.dxf")  # read the written file, not the one in memory
     left = Counter(e.dxf.layer for e in back.modelspace())
-    shown = sum(v for k, v in left.items() if back.layers.get(k).is_on())
+    shown = sum(v for k, v in left.items() if not back.layers.get(k).is_frozen())
     if shown != n["keep"] + n["ask"] or sum(left.values()) != shown + (0 if delete else n["remove"]) or back.audit().has_errors:
         raise SystemExit("The written file doesn't hold what it should.")
     b = [x for x in map(cad.box, (S[h] for h in want)) if x]
@@ -95,7 +95,7 @@ def main():
             w.writerow([r["action"], r["what"], r["count"], r["group"], r["why"]])
         if opening:
             w.writerow(["ask", "possible window or door", len(opening), "part of the removed groups above", "sits in a wall opening"])
-    print(f"{len(want)} objects: {n['keep']} kept, {n['remove']} {'deleted' if delete else 'switched off'}, {n['ask']} to check | {other} from other drawings in the file left out")
+    print(f"{len(want)} objects: {n['keep']} kept, {n['remove']} {'deleted' if delete else 'hidden'}, {n['ask']} to check | {other} from other drawings in the file left out")
     if opening:
         print(f"{len(opening)} of those to check were going to be removed, but sit in a wall opening: possible windows or doors")
     print("layers:", dict(left))

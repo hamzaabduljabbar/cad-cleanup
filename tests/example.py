@@ -49,7 +49,30 @@ assert set(got) == plan_objects
 for h, lay in got.items():
     want = "BASE-CHECK" if truth[h] == "unclear" else ("BASE-" if truth[h] in KEEP else "REMOVED-") + truth[h].upper().replace(" ", "-")
     assert lay == want, (h, truth[h], lay)
-    assert doc.layers.get(lay).is_on() == (not lay.startswith("REMOVED-"))
+    assert doc.layers.get(lay).is_frozen() == lay.startswith("REMOVED-")
+
+
+
+def drawn(doc):
+    """What a CAD program would really draw: entities whose own layer, and that of every block or dimension around them, isn't frozen or off."""
+    seen, layer = Counter(), doc.layers.get
+
+    def go(entities, top, host):
+        for e in entities:
+            on = host if e.dxf.layer == "0" and host else e.dxf.layer
+            if layer(e.dxf.layer).is_frozen():
+                continue
+            name = e.dxf.name if e.dxftype() == "INSERT" else e.dxf.get("geometry") if e.dxftype() == "DIMENSION" else None
+            if name:
+                go(doc.blocks.get(name), top or e.dxf.handle, on)
+            elif on not in doc.layers or layer(on).is_on():
+                seen[top or e.dxf.handle] += 1
+    go(doc.modelspace(), None, None)
+    return seen
+
+
+shown = {truth[h] for h in drawn(doc)}
+assert shown == KEEP | {"unclear"}, f"still visible: {shown - KEEP - {'unclear'}}"
 
 # the windows wrongly taken for tiles: every one must be asked about, not removed
 bad = os.path.join(out, "wrong.csv")

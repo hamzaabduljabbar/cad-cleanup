@@ -1,6 +1,6 @@
 # cad-cleanup
 
-A Claude skill that turns a consultant's messy CAD plan into a clean base drawing. It keeps what your trade needs, switches the rest off, and
+A Claude skill that turns a consultant's messy CAD plan into a clean base drawing. It keeps what your trade needs, hides the rest, and
 asks about anything unclear.
 
 ![The example plan before and after](example/before-after.png)
@@ -29,7 +29,7 @@ Claude judges the pictures, not the layer names. In the example, the tiles are o
 
 - `BASE-...` layers: what was kept, on plain names.
 - `BASE-CHECK` (pink): what a person needs to decide.
-- `REMOVED-...`: switched off and not printing. Turn a layer on to undo a removal.
+- `REMOVED-...`: frozen, so hidden and not printing. Thaw a layer to undo a removal.
 - `report.csv`: every group, the decision and the reason.
 
 ## Results
@@ -37,7 +37,7 @@ Claude judges the pictures, not the layer names. In the example, the tiles are o
 Six real building plans, with the layer names hidden from Claude. The right answers were written down first, from the original layer names.
 
 - Of the objects it decided, 90% were right (5,238 of 5,818). By drawing: 74% to 99%.
-- 417 objects were wrongly removed and 163 wrongly kept. Removed objects stay in the file on switched-off layers.
+- 417 objects were wrongly removed and 163 wrongly kept. Removed objects stay in the file on frozen layers.
 - It asked about 3,497 more. 3,172 of those were in one office plan with everything on one layer.
 
 The drawings aren't included because they aren't ours to share.
@@ -48,6 +48,6 @@ The drawings aren't included because they aren't ours to share.
 - Tested on building plans only, not civil, stormwater or utility drawings.
 - A check asks about anything being removed from a wall opening, in case it's a window. When we wrongly marked every line on the window layers
   for removal, it caught 156 of 373. It misses curved walls, high windows inside an unbroken wall, and glass outside walls.
-- The output was checked by reading the files back, not yet by opening them in AutoCAD.
+- The clean files were checked by reading them back and in a web DWG viewer, not yet in desktop AutoCAD.
 
 MIT License.

@@ -1,6 +1,6 @@
 ---
 name: cad-cleanup
-description: Clean a consultant's or architect's CAD plan (DWG or DXF) into a simple base drawing for a trade to draw on. Splits a file that holds several drawings, groups the objects, shows a picture of every group, then keeps what the trade needs (walls, columns, doors, windows, grids, room names) on plain named layers and moves furniture, tiles, dimensions, notes and other trades' work to switched-off layers. Works even when layer names are wrong or everything is on one layer. Unclear objects go on a pink layer for a person to check. Use when someone wants to clean up or strip a DWG/DXF, prepare a CAD background or base plan, or remove an architect's extra detail before drafting. Not for PDFs, quantities (cad-data-extract), or changing the design.
+description: Clean a consultant's or architect's CAD plan (DWG or DXF) into a simple base drawing for a trade to draw on. Splits a file that holds several drawings, groups the objects, shows a picture of every group, then keeps what the trade needs (walls, columns, doors, windows, grids, room names) on plain named layers and moves furniture, tiles, dimensions, notes and other trades' work to hidden (frozen) layers. Works even when layer names are wrong or everything is on one layer. Unclear objects go on a pink layer for a person to check. Use when someone wants to clean up or strip a DWG/DXF, prepare a CAD background or base plan, or remove an architect's extra detail before drafting. Not for PDFs, quantities (cad-data-extract), or changing the design.
 ---
 
 # Messy CAD plan -> clean base drawing
@@ -74,9 +74,9 @@ Objects marked for removal that sit in a wall opening are switched to "ask" auto
 
 ## 5. Hand it over
 Give the user `clean.dwg` (or `clean.dxf`), `after.png` and `report.csv`, and tell them:
-- how many objects were kept, switched off and left to check
+- how many objects were kept, hidden and left to check
 - `BASE-CHECK` (pink) holds what a person must decide
-- `REMOVED-...` layers are switched off and don't print. Turn one on to bring its objects back. Check them before deleting anything.
+- `REMOVED-...` layers are frozen, so they're hidden and don't print. Thaw one to bring its objects back. Check them before deleting anything.
 
 `--delete` leaves removed objects out of the file. Use it only when the user asks, after they've checked.
 

@@ -47,7 +47,7 @@ door = doc.blocks.new("D900")
 door.add_line((0, 0), (0, 900))
 door.add_arc((0, 0), 900, 0, 90)
 bed = doc.blocks.new("BED")
-bed.add_lwpolyline([(0, 0), (1600, 0), (1600, 2000), (0, 2000)], close=True)
+bed.add_lwpolyline([(0, 0), (1600, 0), (1600, 2000), (0, 2000)], close=True, dxfattribs={"layer": "TEXT"})  # parts on another layer than the block
 bed.add_lwpolyline([(150, 1500), (1450, 1500), (1450, 1900), (150, 1900)], close=True)
 
 wall(0, 14000, 0, True, [(2000, 3800, "window"), (9500, 11300, "window")])
@@ -87,7 +87,7 @@ for t, x, y in (("LIVING", 2600, 3600), ("BEDROOM 1", 2500, 5700), ("BATHROOM", 
 for t, x, y in (("Paint finish to spec P-02", 400, 700), ("Curtain by others", 9200, 8500)):
     add("note", m.add_mtext(t, dxfattribs={"layer": "Layer1", "insert": (x, y), "char_height": 150}))
 for a, b in ((100, 6600), (6600, 13900)):
-    d = m.add_linear_dim(base=(0, -1600), p1=(a, 0), p2=(b, 0), dxfattribs={"layer": "TEXT"}, override={"dimtxt": 220, "dimasz": 150})
+    d = m.add_linear_dim(base=(0, -1600), p1=(a, 0), p2=(b, 0), dxfattribs={"layer": "TEXT"}, override={"dimtxt": 220, "dimasz": 150, "dimlfac": 1})
     d.render()
     add("dimension", d.dimension)
 line("unclear", "Layer1", (7000, 7900), (13400, 7900), linetype="DASHED")
