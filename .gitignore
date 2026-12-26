@@ -1,0 +1,8 @@
+out/
+__pycache__/
+dist/
+demo-*/
+tests/*
+!tests/example.py
+!tests/make_example.py
+!tests/package.py

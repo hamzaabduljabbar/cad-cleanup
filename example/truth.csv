@@ -1,0 +1,198 @@
+handle,what
+99,wall
+9A,wall
+9B,wall
+9C,wall
+9D,wall
+9E,wall
+9F,wall
+A0,wall
+A1,wall
+A2,wall
+A3,wall
+A4,wall
+A5,window
+A6,window
+A7,window
+A8,window
+A9,window
+AA,window
+AB,wall
+AC,wall
+AD,wall
+AE,wall
+AF,wall
+B0,wall
+B1,wall
+B2,wall
+B3,wall
+B4,wall
+B5,wall
+B6,wall
+B7,window
+B8,window
+B9,window
+BA,window
+BB,window
+BC,window
+BD,wall
+BE,wall
+BF,wall
+C0,wall
+C1,wall
+C2,wall
+C3,wall
+C4,wall
+C5,wall
+C6,wall
+C7,wall
+C8,wall
+C9,window
+CA,window
+CB,window
+CC,wall
+CD,wall
+CE,wall
+CF,wall
+D0,wall
+D1,wall
+D2,wall
+D3,wall
+D4,wall
+D5,wall
+D6,wall
+D7,wall
+D8,wall
+D9,wall
+DA,wall
+DB,wall
+DC,wall
+DD,wall
+DE,wall
+DF,wall
+E0,wall
+E1,wall
+E2,wall
+E3,wall
+E4,wall
+E5,wall
+E6,wall
+E7,wall
+E8,door
+EA,door
+EC,door
+EE,door
+F0,floor tiles
+F1,floor tiles
+F2,floor tiles
+F3,floor tiles
+F4,floor tiles
+F5,floor tiles
+F6,floor tiles
+F7,floor tiles
+F8,floor tiles
+F9,floor tiles
+FA,floor tiles
+FB,floor tiles
+FC,floor tiles
+FD,floor tiles
+FE,floor tiles
+FF,floor tiles
+100,floor tiles
+101,floor tiles
+102,floor tiles
+103,floor tiles
+104,floor tiles
+105,floor tiles
+106,floor tiles
+107,floor tiles
+108,floor tiles
+109,floor tiles
+10A,floor tiles
+10B,floor tiles
+10C,floor tiles
+10D,floor tiles
+10E,floor tiles
+10F,floor tiles
+110,furniture
+112,furniture
+114,furniture
+116,furniture
+117,furniture
+118,furniture
+119,furniture
+11A,furniture
+11B,furniture
+11C,furniture
+11D,furniture
+11E,bathroom fitting
+11F,bathroom fitting
+120,bathroom fitting
+121,bathroom fitting
+122,bathroom fitting
+123,bathroom fitting
+124,bathroom fitting
+125,bathroom fitting
+126,bathroom fitting
+127,bathroom fitting
+128,grid
+129,grid
+12A,grid
+12B,grid
+12C,grid
+12D,grid
+12E,grid
+12F,grid
+130,grid
+131,grid
+132,grid
+133,grid
+134,grid
+135,grid
+136,grid
+137,grid
+138,grid
+139,grid
+13A,room name
+13B,room name
+13C,room name
+13D,room name
+13E,note
+13F,note
+140,dimension
+14F,dimension
+15E,unclear
+15F,unclear
+160,other drawing
+161,other drawing
+162,other drawing
+163,other drawing
+164,other drawing
+165,other drawing
+166,other drawing
+167,other drawing
+168,other drawing
+169,other drawing
+16A,other drawing
+16B,other drawing
+16C,other drawing
+16D,other drawing
+16E,other drawing
+16F,other drawing
+170,other drawing
+171,other drawing
+172,other drawing
+173,other drawing
+174,other drawing
+175,other drawing
+176,other drawing
+177,other drawing
+178,other drawing
+179,other drawing
+17A,other drawing
+17B,other drawing
+17C,other drawing
+17D,other drawing
+17E,other drawing
+17F,other drawing
+180,other drawing

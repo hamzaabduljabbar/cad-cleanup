@@ -1,0 +1,12 @@
+groups,what,action,why
+1 3 5,wall,keep,
+2,floor tiles,remove,"evenly spaced lines filling one room: tiles, although the layer is called WALLS"
+4,window,keep,"three lines across each wall opening: glass, although the layer is called TILES"
+6 12,furniture,remove,loose furniture isn't needed on a base drawing
+7 8 14 15,grid,keep,
+9 13 16,bathroom fitting,remove,"basin and toilet, although the layer is called DOORS"
+10,door,keep,
+11,room name,keep,
+17,note,remove,finishes and curtain notes belong to other trades
+18,dimension,remove,the trade adds its own dimensions
+19,unclear,ask,two dashed lines over bedroom 2: a beam above or a curtain track?
